@@ -1,0 +1,250 @@
+[gd_scene format=3 uid="uid://b4fjdr57yf46v"]
+
+[ext_resource type="Script" uid="uid://bhtpfnffj4dst" path="res://player_soul.gd" id="1_6t8i5"]
+[ext_resource type="Script" uid="uid://dopalj2tb5g5l" path="res://battle.gd" id="1_dw4jg"]
+[ext_resource type="Texture2D" uid="uid://uu5s6bswi74g" path="res://sprites/heartSprite.png" id="1_i431l"]
+[ext_resource type="FontFile" uid="uid://kegb5iydeq3w" path="res://fonts/PressStart2P-Regular.ttf" id="1_ip7xm"]
+[ext_resource type="Texture2D" uid="uid://wjoj6gtauf2g" path="res://sprites/calcexe/calcexe.png" id="2_ol6im"]
+[ext_resource type="StyleBox" uid="uid://b6847w88fnvfq" path="res://styleBox.tres" id="2_oxp8w"]
+[ext_resource type="StyleBox" uid="uid://dotqece30wun3" path="res://button.tres" id="3_7sfm4"]
+[ext_resource type="FontFile" uid="uid://b4r57syg2pcu" path="res://fonts/VT323-Regular.ttf" id="7_0npn6"]
+[ext_resource type="StyleBox" uid="uid://dtscsnu47w4a4" path="res://buttonFocus.tres" id="8_lcjiy"]
+[ext_resource type="PackedScene" uid="uid://dj8vn35sd5pc4" path="res://pause_overlay.tscn" id="10_ol6im"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1sp8h"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uy0oq"]
+bg_color = Color(0.8, 0.8, 0.8, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t4vbm"]
+radius = 11.1
+
+[node name="battle" type="Node2D" unique_id=1997033897]
+script = ExtResource("1_dw4jg")
+
+[node name="background" type="ColorRect" parent="." unique_id=1831933404]
+offset_right = 640.0
+offset_bottom = 480.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="centerStage" type="Node2D" parent="." unique_id=1507502549]
+position = Vector2(320, 215)
+
+[node name="enemySprite" type="Sprite2D" parent="centerStage" unique_id=1168483039]
+texture = ExtResource("2_ol6im")
+
+[node name="battleUI" type="CanvasLayer" parent="." unique_id=2074513650]
+
+[node name="screenMargin" type="MarginContainer" parent="battleUI" unique_id=618811274]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -296.0
+offset_top = -216.0
+offset_right = 296.0
+offset_bottom = 216.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="mainLayout" type="VBoxContainer" parent="battleUI/screenMargin" unique_id=424931746]
+layout_mode = 2
+
+[node name="enemyNameLabel" type="Label" parent="battleUI/screenMargin/mainLayout" unique_id=1669671478]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ip7xm")
+theme_override_font_sizes/font_size = 10
+text = "Calc.exe"
+
+[node name="topBar" type="HBoxContainer" parent="battleUI/screenMargin/mainLayout" unique_id=36192235]
+custom_minimum_size = Vector2(0, 79)
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="enemySection" type="VBoxContainer" parent="battleUI/screenMargin/mainLayout/topBar" unique_id=983117626]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="enemyHPPanel" type="PanelContainer" parent="battleUI/screenMargin/mainLayout/topBar/enemySection" unique_id=1599732629]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = ExtResource("2_oxp8w")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="battleUI/screenMargin/mainLayout/topBar/enemySection/enemyHPPanel" unique_id=1153814620]
+layout_mode = 2
+
+[node name="enemyHPLabel" type="Label" parent="battleUI/screenMargin/mainLayout/topBar/enemySection/enemyHPPanel/VBoxContainer" unique_id=1943959471]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "200/200"
+
+[node name="enemyHPBar" type="ProgressBar" parent="battleUI/screenMargin/mainLayout/topBar/enemySection/enemyHPPanel/VBoxContainer" unique_id=993793428]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/background = SubResource("StyleBoxFlat_1sp8h")
+theme_override_styles/fill = SubResource("StyleBoxFlat_uy0oq")
+value = 67.0
+show_percentage = false
+
+[node name="buttons" type="VBoxContainer" parent="battleUI/screenMargin/mainLayout/topBar" unique_id=189430913]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="escButton" type="Button" parent="battleUI/screenMargin/mainLayout/topBar/buttons" unique_id=1831794563]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = ExtResource("3_7sfm4")
+theme_override_styles/focus = ExtResource("8_lcjiy")
+text = "ESC"
+
+[node name="F5Button" type="Button" parent="battleUI/screenMargin/mainLayout/topBar/buttons" unique_id=742494938]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = ExtResource("3_7sfm4")
+theme_override_styles/focus = ExtResource("8_lcjiy")
+text = "F5"
+
+[node name="center" type="Control" parent="battleUI/screenMargin/mainLayout" unique_id=1289163349]
+custom_minimum_size = Vector2(0, 193)
+layout_mode = 2
+
+[node name="arenaPanel" type="PanelContainer" parent="battleUI/screenMargin/mainLayout" unique_id=378619096]
+visible = false
+custom_minimum_size = Vector2(200, 193)
+custom_maximum_size = Vector2(223, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = ExtResource("2_oxp8w")
+
+[node name="bulletArena" type="Node2D" parent="battleUI/screenMargin/mainLayout/arenaPanel" unique_id=686590252]
+position = Vector2(100, 94)
+
+[node name="arenaBorder" type="ReferenceRect" parent="battleUI/screenMargin/mainLayout/arenaPanel/bulletArena" unique_id=576809753]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -96.5
+offset_right = 100.0
+offset_bottom = 96.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bulletContainer" type="Node2D" parent="battleUI/screenMargin/mainLayout/arenaPanel/bulletArena" unique_id=152126851]
+
+[node name="playerSoul" type="Area2D" parent="battleUI/screenMargin/mainLayout/arenaPanel/bulletArena" unique_id=1480037984]
+script = ExtResource("1_6t8i5")
+
+[node name="soulSprite" type="Sprite2D" parent="battleUI/screenMargin/mainLayout/arenaPanel/bulletArena/playerSoul" unique_id=171314545]
+texture = ExtResource("1_i431l")
+
+[node name="collisionShape" type="CollisionShape2D" parent="battleUI/screenMargin/mainLayout/arenaPanel/bulletArena/playerSoul" unique_id=1745251357]
+shape = SubResource("CircleShape2D_t4vbm")
+
+[node name="bottomBar" type="HBoxContainer" parent="battleUI/screenMargin/mainLayout" unique_id=438510043]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 7
+
+[node name="actionColumn" type="VBoxContainer" parent="battleUI/screenMargin/mainLayout/bottomBar" unique_id=1169422269]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="atkButton" type="Button" parent="battleUI/screenMargin/mainLayout/bottomBar/actionColumn" unique_id=603068824]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = ExtResource("3_7sfm4")
+theme_override_styles/focus = ExtResource("8_lcjiy")
+text = "ATK"
+
+[node name="cmdButton" type="Button" parent="battleUI/screenMargin/mainLayout/bottomBar/actionColumn" unique_id=972267809]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = ExtResource("3_7sfm4")
+theme_override_styles/focus = ExtResource("8_lcjiy")
+text = "CMD"
+
+[node name="runButton" type="Button" parent="battleUI/screenMargin/mainLayout/bottomBar/actionColumn" unique_id=615099564]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = ExtResource("3_7sfm4")
+theme_override_styles/focus = ExtResource("8_lcjiy")
+text = "RUN"
+
+[node name="playerStatsPanel" type="PanelContainer" parent="battleUI/screenMargin/mainLayout/bottomBar" unique_id=56888112]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("2_oxp8w")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="battleUI/screenMargin/mainLayout/bottomBar/playerStatsPanel" unique_id=1455434681]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="HPLabel" type="Label" parent="battleUI/screenMargin/mainLayout/bottomBar/playerStatsPanel/VBoxContainer" unique_id=588672527]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "HP 200/200"
+
+[node name="HPBar" type="ProgressBar" parent="battleUI/screenMargin/mainLayout/bottomBar/playerStatsPanel/VBoxContainer" unique_id=808148651]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/background = SubResource("StyleBoxFlat_1sp8h")
+theme_override_styles/fill = SubResource("StyleBoxFlat_uy0oq")
+value = 67.0
+show_percentage = false
+
+[node name="SPLabel" type="Label" parent="battleUI/screenMargin/mainLayout/bottomBar/playerStatsPanel/VBoxContainer" unique_id=1990124725]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "SP 200/200"
+
+[node name="SPBar" type="ProgressBar" parent="battleUI/screenMargin/mainLayout/bottomBar/playerStatsPanel/VBoxContainer" unique_id=1797609002]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/background = SubResource("StyleBoxFlat_1sp8h")
+theme_override_styles/fill = SubResource("StyleBoxFlat_uy0oq")
+value = 67.0
+show_percentage = false
+
+[node name="terminalPanel" type="PanelContainer" parent="battleUI/screenMargin/mainLayout/bottomBar" unique_id=1787228201]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_oxp8w")
+
+[node name="terminalLog" type="RichTextLabel" parent="battleUI/screenMargin/mainLayout/bottomBar/terminalPanel" unique_id=606704804]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("7_0npn6")
+theme_override_font_sizes/normal_font_size = 14
+
+[node name="subMenuList" type="VBoxContainer" parent="battleUI/screenMargin/mainLayout/bottomBar/terminalPanel" unique_id=255323890]
+layout_mode = 2
+
+[node name="attackMinigame" type="Control" parent="battleUI/screenMargin/mainLayout/bottomBar/terminalPanel" unique_id=1868087352]
+layout_mode = 2
+
+[node name="pauseOverlay" parent="." unique_id=450356729 instance=ExtResource("10_ol6im")]
+
+[node name="restartOverlay" parent="." unique_id=1733951855 instance=ExtResource("10_ol6im")]
+confirm_message = "Are you sure you want to restart the game?
+All progress will be lost."
+change_scene_on_confirm = false
+
+[node name="waveTimer" type="Timer" parent="." unique_id=2137611125]

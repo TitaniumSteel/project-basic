@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cui7rhl7hq2w1"
+path="res://.godot/imported/10. Jester Theme.mp3-c3102aeb8844fa6d42c5a08b24b952b0.mp3str"
+
+[deps]
+
+source_file="res://audio/music/10. Jester Theme.mp3"
+dest_files=["res://.godot/imported/10. Jester Theme.mp3-c3102aeb8844fa6d42c5a08b24b952b0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

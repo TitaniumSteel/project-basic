@@ -1,0 +1,32 @@
+{
+	"SAFE_MODE": {
+		"label": "SAFE_MODE",
+		"enemy_hp_mult": 0.8,
+		"base_speed": 115.0,
+		"spawn_interval": 0.45,
+		"wave_duration": 4.2,
+		"bullet_damage": 8,
+		"flappy_speed_mult": 0.82,
+		"flappy_gap_bonus": 12.0
+	},
+	"STANDARD": {
+		"label": "STANDARD",
+		"enemy_hp_mult": 1.0,
+		"base_speed": 155.0,
+		"spawn_interval": 0.34,
+		"wave_duration": 5.0,
+		"bullet_damage": 10,
+		"flappy_speed_mult": 1.0,
+		"flappy_gap_bonus": 0.0
+	},
+	"OVERCLOCK": {
+		"label": "OVERCLOCK",
+		"enemy_hp_mult": 1.3,
+		"base_speed": 200.0,
+		"spawn_interval": 0.25,
+		"wave_duration": 6.0,
+		"bullet_damage": 14,
+		"flappy_speed_mult": 1.22,
+		"flappy_gap_bonus": -10.0
+	}
+}

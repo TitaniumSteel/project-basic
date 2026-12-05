@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bsgkgbsvme5kn"
+path="res://.godot/imported/08. Space Adventure.mp3-7c963ade5988ccf9b4a817f877696def.mp3str"
+
+[deps]
+
+source_file="res://audio/music/08. Space Adventure.mp3"
+dest_files=["res://.godot/imported/08. Space Adventure.mp3-7c963ade5988ccf9b4a817f877696def.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

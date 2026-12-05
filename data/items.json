@@ -1,0 +1,34 @@
+{
+	"disk_cleanup": {
+		"name": "Disk_Cleanup.exe",
+		"description": "+30 HP",
+		"type": "heal_hp",
+		"value": 30,
+		"sfx": "item_heal",
+		"log_message": "{user} ran Disk_Cleanup.exe. [color=#55ff55]+{value} HP[/color]"
+	},
+	"energy_packet": {
+		"name": "Energy_Packet.bat",
+		"description": "+20 SP",
+		"type": "restore_sp",
+		"value": 20,
+		"sfx": "item_sp",
+		"log_message": "{user} consumed Energy_Packet.bat. [color=#55ffff]+{value} SP[/color]"
+	},
+	"cache_restore": {
+		"name": "Cache_Restore.bin",
+		"description": "+35 HP",
+		"type": "heal_hp",
+		"value": 35,
+		"sfx": "enemy_item",
+		"log_message": "{user} restored corrupted cache! [color=#ffaa00]+{value} HP[/color]"
+	},
+	"ram_stick": {
+		"name": "Extra_RAM.dll",
+		"description": "+40 HP",
+		"type": "heal_hp",
+		"value": 40,
+		"sfx": "enemy_item",
+		"log_message": "{user} allocated Extra_RAM.dll! [color=#ffaa00]+{value} HP[/color]"
+	}
+}

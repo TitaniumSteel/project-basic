@@ -1,0 +1,82 @@
+{
+	"ping_t": {
+		"name": "ping -t (Analyze)",
+		"sp_cost": 10,
+		"type": "analyze",
+		"power": 0,
+		"atk_mult": 1.0,
+		"speed_mult": 1.0,
+		"sfx": "cmd_ping",
+		"log_message": "Executed ping -t {target}. Mode: {value}"
+	},
+	"throttle_cpu": {
+		"name": "throttle_cpu (Slow & Weaken)",
+		"sp_cost": 15,
+		"type": "debuff_enemy",
+		"power": 0,
+		"atk_mult": 0.5,
+		"speed_mult": 0.72,
+		"sfx": "cmd_throttle",
+		"log_message": "Throttled {target} CPU! Next wave slowed & damage halved."
+	},
+	"kill_9": {
+		"name": "kill -9 (Heavy Strike)",
+		"sp_cost": 20,
+		"type": "damage",
+		"power": 42,
+		"atk_mult": 1.0,
+		"speed_mult": 1.0,
+		"sfx": "player_atk",
+		"log_message": "Sent SIGKILL to {target}! Dealt [color=#55ff55]{value} DMG[/color]"
+	},
+	"divide_by_zero": {
+		"name": "DivideByZero()",
+		"sp_cost": 15,
+		"type": "damage",
+		"power": 12,
+		"atk_mult": 1.0,
+		"speed_mult": 1.0,
+		"sfx": "enemy_skill",
+		"log_message": "{user} threw DivideByZeroException! [color=#ff5555]-{value} HP[/color]"
+	},
+	"overclock_alu": {
+		"name": "Overclock_ALU",
+		"sp_cost": 15,
+		"type": "buff_self",
+		"power": 0,
+		"atk_mult": 1.25,
+		"speed_mult": 1.2,
+		"sfx": "enemy_skill",
+		"log_message": "{user} overclocked its ALU! Incoming wave faster & deadlier!"
+	},
+	"end_task": {
+		"name": "End_Task()",
+		"sp_cost": 20,
+		"type": "damage",
+		"power": 14,
+		"atk_mult": 1.0,
+		"speed_mult": 1.0,
+		"sfx": "enemy_skill",
+		"log_message": "{user} forced End_Task on {target}! [color=#ff5555]-{value} HP[/color]"
+	},
+	"set_priority_realtime": {
+		"name": "Priority: REALTIME",
+		"sp_cost": 15,
+		"type": "buff_self",
+		"power": 0,
+		"atk_mult": 1.2,
+		"speed_mult": 1.22,
+		"sfx": "enemy_skill",
+		"log_message": "{user} elevated thread priority! Corruptions moving faster!"
+	},
+	"memory_leak": {
+		"name": "Memory_Leak",
+		"sp_cost": 15,
+		"type": "drain_sp",
+		"power": 12,
+		"atk_mult": 1.0,
+		"speed_mult": 1.0,
+		"sfx": "enemy_skill",
+		"log_message": "{user} triggered a memory leak! [color=#ff55ff]-{value} SP[/color]"
+	}
+}

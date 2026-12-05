@@ -1,0 +1,92 @@
+{
+	"calc_exe": {
+		"id": "calc_exe",
+		"name": "Calc.exe",
+		"meta": {
+			"sprite_path": "res://sprites/calcexe/calcexe.png",
+			"sprites": {
+				"idle": "res://sprites/calcexe/calcexe.png",
+				"hurt": "res://sprites/calcexe/calcexe hurt.png",
+				"taunt": "res://sprites/calcexe/calcexe taunt.png",
+				"cracked": "res://sprites/calcexe/calcexe cracked.png",
+				"hurt_cracked": "res://sprites/calcexe/calcexe hurt cracked.png",
+				"dead": "res://sprites/calcexe/calcexe dead.png"
+			},
+			"sprite_scale": [0.65, 0.65],
+			"bgm_path": "res://audio/music/01. Slay The Evil.mp3",
+			"accent_color": "#ffaa00",
+			"obstacle_texture": "",
+			"arena_mode": "bullet_hell",
+			"arena_config": {
+				"speed_mult": 1.0,
+				"spawn_rate_mult": 1.0,
+				"spread_deg": 14.0
+			}
+		},
+		"stats": {
+			"max_hp": 200,
+			"max_sp": 40,
+			"sp_regen": 5,
+			"enrage_threshold": 0.5,
+			"enrage_speed_bonus": 0.55
+		},
+		"enrage_line": "WARN: Calc.exe CPU spiking to 99%! Calculation speed surging!",
+		"taunts": [
+			"chanceOfWin = 0",
+			"Calculating your demise...",
+			"SyntaxError: Skill not found.",
+			"DivisionByZero imminent."
+		],
+		"skill_chance": 0.35,
+		"skills": ["divide_by_zero", "overclock_alu"],
+		"items": {
+			"cache_restore": 1
+		}
+	},
+	"taskman": {
+		"id": "taskman",
+		"name": "TaskMgr.exe",
+		"meta": {
+			"sprite_path": "res://sprites/taskmgr.png",
+			"sprites": {
+				"idle": "res://sprites/taskman/taskman.png",
+				"hurt": "res://sprites/taskman/taskman hurt.png",
+				"cracked": "res://sprites/taskman/taskman cracked.png",
+				"hurt_cracked": "res://sprites/taskman/taskman hurt cracked.png",
+				"dead": "res://sprites/taskman/taskman dead.png"
+			},
+			"sprite_scale": [0.65, 0.65],
+			"bgm_path": "res://audio/music/03. Boss Battle.mp3",
+			"accent_color": "#55ff55",
+			"obstacle_texture": "",
+			"arena_mode": "flappy",
+			"arena_config": {
+				"scroll_speed": 95.0,
+				"pipe_interval": 1.35,
+				"pipe_width": 26.0,
+				"gap_height": 68.0,
+				"gravity": 420.0,
+				"flap_strength": 165.0
+			}
+		},
+		"stats": {
+			"max_hp": 230,
+			"max_sp": 60,
+			"sp_regen": 8,
+			"enrage_threshold": 0.5,
+			"enrage_speed_bonus": 0.4
+		},
+		"enrage_line": "WARN: TaskMgr.exe set priority to REALTIME! Corruptions accelerating!",
+		"taunts": [
+			"Status: Not Responding.",
+			"End Process? [Y/Y]",
+			"Memory usage: 99.9%",
+			"Terminating user thread..."
+		],
+		"skill_chance": 0.45,
+		"skills": ["end_task", "set_priority_realtime", "memory_leak"],
+		"items": {
+			"ram_stick": 2
+		}
+	}
+}

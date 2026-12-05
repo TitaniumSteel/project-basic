@@ -1,0 +1,16 @@
+{
+	"name": "USER",
+	"max_hp": 100,
+	"max_sp": 50,
+	"hp_regen_min": 1,
+	"hp_regen_max": 3,
+	"sp_regen_min": 1,
+	"sp_regen_max": 3,
+	"atk_min": 22,
+	"atk_max": 30,
+	"skills": ["ping_t", "throttle_cpu", "kill_9"],
+	"items": {
+		"disk_cleanup": 3,
+		"energy_packet": 2
+	}
+}

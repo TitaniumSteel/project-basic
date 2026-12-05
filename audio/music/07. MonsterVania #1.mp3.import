@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bir47a6wxdy5x"
+path="res://.godot/imported/07. MonsterVania #1.mp3-8ed4b82d27db9aa15c9051e9775d89ff.mp3str"
+
+[deps]
+
+source_file="res://audio/music/07. MonsterVania #1.mp3"
+dest_files=["res://.godot/imported/07. MonsterVania #1.mp3-8ed4b82d27db9aa15c9051e9775d89ff.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

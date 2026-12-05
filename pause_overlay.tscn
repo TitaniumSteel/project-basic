@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dj8vn35sd5pc4"]
+
+[ext_resource type="Script" uid="uid://clc50qf1gjotm" path="res://pause_overlay.gd" id="1_fvy5g"]
+[ext_resource type="StyleBox" uid="uid://b6847w88fnvfq" path="res://styleBox.tres" id="2_2y8nk"]
+[ext_resource type="FontFile" uid="uid://b4r57syg2pcu" path="res://fonts/VT323-Regular.ttf" id="3_vghyx"]
+[ext_resource type="StyleBox" uid="uid://dotqece30wun3" path="res://button.tres" id="4_7ubli"]
+[ext_resource type="StyleBox" uid="uid://dtscsnu47w4a4" path="res://buttonFocus.tres" id="5_2tqbx"]
+
+[node name="pauseOverlay" type="CanvasLayer" unique_id=450356729]
+visible = false
+script = ExtResource("1_fvy5g")
+main_menu_scene = "uid://w7xykw81gpgi"
+
+[node name="pausePanel" type="PanelContainer" parent="." unique_id=36648453]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -231.5
+offset_top = -137.75
+offset_right = 231.5
+offset_bottom = 137.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("2_2y8nk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="pausePanel" unique_id=1063904701]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Control2" type="Control" parent="pausePanel/VBoxContainer" unique_id=1033949851]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="warningLabel" type="Label" parent="pausePanel/VBoxContainer" unique_id=1353221364]
+layout_mode = 2
+text = "** WARNING **"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="pausePanel/VBoxContainer" unique_id=1520901281]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="confirmLabel" type="Label" parent="pausePanel/VBoxContainer" unique_id=1926711541]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_vghyx")
+text = "Are you sure you want to leave the game?
+All progress will be lost."
+horizontal_alignment = 1
+
+[node name="Control3" type="Control" parent="pausePanel/VBoxContainer" unique_id=876032349]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="buttonContainer" type="HBoxContainer" parent="pausePanel/VBoxContainer" unique_id=958795439]
+custom_minimum_size = Vector2(350, 0)
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+
+[node name="yesButton" type="Button" parent="pausePanel/VBoxContainer/buttonContainer" unique_id=1304011869]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = ExtResource("4_7ubli")
+theme_override_styles/focus = ExtResource("5_2tqbx")
+text = "CONFIRM"
+
+[node name="noButton" type="Button" parent="pausePanel/VBoxContainer/buttonContainer" unique_id=700520616]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = ExtResource("4_7ubli")
+theme_override_styles/focus = ExtResource("5_2tqbx")
+text = "CANCEL"

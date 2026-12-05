@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cfk6q5qtsrong"
+path="res://.godot/imported/18. Infinite Darkness.mp3-f27030eb02ea07934a5ed609dabdf10f.mp3str"
+
+[deps]
+
+source_file="res://audio/music/18. Infinite Darkness.mp3"
+dest_files=["res://.godot/imported/18. Infinite Darkness.mp3-f27030eb02ea07934a5ed609dabdf10f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
