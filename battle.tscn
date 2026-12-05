@@ -248,3 +248,15 @@ All progress will be lost."
 change_scene_on_confirm = false
 
 [node name="waveTimer" type="Timer" parent="." unique_id=2137611125]
+
+[node name="winScreen" type="CanvasLayer" parent="." unique_id=1414123165]
+
+[node name="screenMargin" type="MarginContainer" parent="winScreen" unique_id=1514753882]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 616.0
+offset_bottom = 456.0
+
+[node name="winPanel" type="PanelContainer" parent="winScreen/screenMargin" unique_id=2146838203]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_oxp8w")
