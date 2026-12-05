@@ -4,7 +4,7 @@ extends Area2D
 signal hit_by_bullet(damage: int)
 signal flapped
 
-enum MoveMode { FREE_4WAY, FLAPPY }
+enum MoveMode { FREE_4WAY, FLAPPY, GROUNDED }
 
 @export var speed: float = 180.0
 
@@ -12,6 +12,7 @@ var move_mode: MoveMode = MoveMode.FREE_4WAY
 var bounds: Rect2 = Rect2()
 var invuln_timer: float = 0.0
 var is_active: bool = false
+var grounded_speed: float = 225.0
 
 # Flappy mode physics
 var flappy_gravity: float = 420.0
@@ -51,6 +52,7 @@ func start_4way(arena_rect: Rect2) -> void:
 	invuln_timer = 0.0
 	modulate.a = 1.0
 	global_position = arena_rect.get_center()
+	visible = true
 	is_active = true
 	clear_trail()
 
@@ -69,6 +71,7 @@ func start_flappy(arena_rect: Rect2, gravity: float, flap_strength: float, scrol
 		arena_rect.get_center().y
 	)
 	flappy_velocity_y = -flap_strength * 0.6
+	visible = true
 	is_active = true
 	clear_trail()
 
@@ -77,6 +80,17 @@ func start_flappy(arena_rect: Rect2, gravity: float, flap_strength: float, scrol
 		var start_pt: Vector2 = trail_line.to_local(global_position)
 		trail_line.add_point(start_pt)
 		trail_line.add_point(start_pt)
+
+func start_grounded(arena_rect: Rect2, move_speed: float = 225.0) -> void:
+	move_mode = MoveMode.GROUNDED
+	bounds = arena_rect
+	grounded_speed = move_speed
+	invuln_timer = 0.0
+	modulate.a = 1.0
+	global_position = Vector2(arena_rect.get_center().x, arena_rect.end.y - 16.0)
+	visible = true
+	is_active = true
+	clear_trail()
 
 func stop_movement() -> void:
 	is_active = false
@@ -126,11 +140,19 @@ func _physics_process(delta: float) -> void:
 		var dir: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 		global_position += dir * speed * delta
 		_clamp_to_bounds()
-	else:
+	elif move_mode == MoveMode.FLAPPY:
 		flappy_velocity_y += flappy_gravity * delta
 		global_position.y += flappy_velocity_y * delta
 		_clamp_to_bounds(true)
 		_update_flappy_trail(delta)
+	elif move_mode == MoveMode.GROUNDED:
+		var dir_x: float = Input.get_axis("ui_left", "ui_right")
+		if dir_x == 0.0:
+			dir_x = float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A))
+		global_position.x += dir_x * grounded_speed * delta
+		if bounds.size != Vector2.ZERO:
+			global_position.x = clampf(global_position.x, bounds.position.x + 14.0, bounds.end.x - 14.0)
+			global_position.y = bounds.end.y - 16.0
 
 func _clamp_to_bounds(reset_vy_on_edge: bool = false) -> void:
 	if bounds.size == Vector2.ZERO:

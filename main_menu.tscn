@@ -99,6 +99,15 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_hx26o")
 text = ">NEW SESSION"
 alignment = 0
 
+[node name="tutorialButton" type="Button" parent="screenMargin/mainLayout/CenterContainer/VBoxContainer" unique_id=1596039072]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxEmpty_g4v7s")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_nlkkf")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hx26o")
+text = " TUTORIAL"
+alignment = 0
+
 [node name="settingsButton" type="Button" parent="screenMargin/mainLayout/CenterContainer/VBoxContainer" unique_id=1784419749]
 layout_mode = 2
 theme_override_font_sizes/font_size = 13

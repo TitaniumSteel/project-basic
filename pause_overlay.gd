@@ -1,36 +1,44 @@
 class_name PauseOverlay
 extends CanvasLayer
-signal confirmed
 
+signal confirmed
+signal closed
+
+@export_file("*.tscn") var main_menu_scene: String = "res://main_menu.tscn"
 @export var warning_title: String = "** WARNING **"
 @export_multiline var confirm_message: String = "Are you sure you want to leave the game?\nAll progress will be lost."
 @export var change_scene_on_confirm: bool = true
-
-@onready var warning_label: Label = $pausePanel/VBoxContainer/warningLabel
-@onready var confirm_label: Label = $pausePanel/VBoxContainer/confirmLabel
-
-@export_file("*.tscn") var main_menu_scene: String = "res://main_menu.tscn"
+@export var allow_esc_toggle: bool = true
 
 @onready var pause_panel: PanelContainer = $pausePanel
+@onready var warning_label: Label = $pausePanel/VBoxContainer/warningLabel
+@onready var confirm_label: Label = $pausePanel/VBoxContainer/confirmLabel
 @onready var yes_button: Button = $pausePanel/VBoxContainer/buttonContainer/yesButton
 @onready var no_button: Button = $pausePanel/VBoxContainer/buttonContainer/noButton
 
 var is_open: bool = false
 var is_animating: bool = false
 var _saved_mouse_mode: Input.MouseMode = Input.MOUSE_MODE_VISIBLE
+var _saved_focus_owner: Control = null
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 	warning_label.text = warning_title
 	confirm_label.text = confirm_message
+
 	yes_button.pressed.connect(_on_confirm_pressed)
 	no_button.pressed.connect(_on_cancel_pressed)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if not event.is_action_pressed("ui_cancel"):
+		return
+	if is_open:
 		get_viewport().set_input_as_handled()
-		toggle_pause()
+		close_pause()
+	elif allow_esc_toggle and not get_tree().paused:
+		get_viewport().set_input_as_handled()
+		open_pause()
 
 func toggle_pause() -> void:
 	if is_animating:
@@ -48,6 +56,7 @@ func open_pause() -> void:
 	is_animating = true
 
 	_saved_mouse_mode = Input.mouse_mode
+	_saved_focus_owner = get_viewport().gui_get_focus_owner()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = true
 
@@ -55,7 +64,6 @@ func open_pause() -> void:
 	pause_panel.visible = true
 	pause_panel.scale = Vector2.ONE
 
-	# Wait 1 frame so pausePanel computes its full size before setting pivot_offset
 	await get_tree().process_frame
 	if not is_inside_tree():
 		return
@@ -93,6 +101,12 @@ func close_pause() -> void:
 	get_tree().paused = false
 	Input.mouse_mode = _saved_mouse_mode
 
+	if _saved_focus_owner != null and is_instance_valid(_saved_focus_owner) and _saved_focus_owner.is_visible_in_tree():
+		_saved_focus_owner.grab_focus()
+	_saved_focus_owner = null
+
+	closed.emit()
+
 func _on_cancel_pressed() -> void:
 	close_pause()
 
@@ -101,6 +115,7 @@ func _on_confirm_pressed() -> void:
 		return
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_saved_focus_owner = null
 	confirmed.emit()
 
 	if change_scene_on_confirm and main_menu_scene != "" and ResourceLoader.exists(main_menu_scene):

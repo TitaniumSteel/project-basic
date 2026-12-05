@@ -35,6 +35,7 @@ const AUDIO_DIR: String = "res://audio/"
 @onready var menu_container: CenterContainer = $screenMargin/mainLayout/CenterContainer
 @onready var menu_box: VBoxContainer = $screenMargin/mainLayout/CenterContainer/VBoxContainer
 @onready var new_session_btn: Button = $screenMargin/mainLayout/CenterContainer/VBoxContainer/newSessionButton
+@onready var tutorial_btn: Button = $screenMargin/mainLayout/CenterContainer/VBoxContainer/tutorialButton
 @onready var settings_btn: Button = $screenMargin/mainLayout/CenterContainer/VBoxContainer/settingsButton
 @onready var quit_btn: Button = $screenMargin/mainLayout/CenterContainer/VBoxContainer/quitButton
 
@@ -152,7 +153,7 @@ func _update_logo_animation(delta: float) -> void:
 
 # --- MENU BUTTONS & '>' POINTER ---
 func _setup_buttons() -> void:
-	_menu_buttons = [new_session_btn, settings_btn, quit_btn]
+	_menu_buttons = [new_session_btn, tutorial_btn, settings_btn, quit_btn]
 
 	for i: int in range(_menu_buttons.size()):
 		var btn: Button = _menu_buttons[i]
@@ -171,6 +172,7 @@ func _setup_buttons() -> void:
 		btn.focus_neighbor_bottom = btn.get_path_to(next_btn)
 
 	new_session_btn.pressed.connect(_on_new_session_pressed)
+	tutorial_btn.pressed.connect(_on_tutorial_pressed)
 	settings_btn.pressed.connect(_on_settings_pressed)
 	quit_btn.pressed.connect(_on_quit_pressed)
 
@@ -204,6 +206,9 @@ func _on_new_session_pressed() -> void:
 		get_tree().change_scene_to_file(battle_scene)
 	else:
 		push_warning("MainMenu: Battle scene not found at " + battle_scene)
+
+func _on_tutorial_pressed() -> void:
+	pass
 
 func _on_settings_pressed() -> void:
 	_play_sfx("ui_select")

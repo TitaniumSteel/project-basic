@@ -30,12 +30,13 @@
 			"enrage_threshold": 0.5,
 			"enrage_speed_bonus": 0.55
 		},
-		"enrage_line": "WARN: Calc.exe CPU spiking to 99%! Calculation speed surging!",
+		"enrage_line": "WARN: Calc.exe CPU spiking to 99%! Overheating imminent!",
 		"taunts": [
 			"chanceOfWin = 0",
-			"Calculating your demise...",
+			"secondsToDemise = 1 second",
 			"SyntaxError: Skill not found.",
-			"DivisionByZero imminent."
+			"DivisionByZero imminent.",
+			"USER / 0",
 		],
 		"skill_chance": 0.35,
 		"skills": ["divide_by_zero", "overclock_alu"],
@@ -76,17 +77,65 @@
 			"enrage_threshold": 0.5,
 			"enrage_speed_bonus": 0.4
 		},
-		"enrage_line": "WARN: TaskMgr.exe set priority to REALTIME! Corruptions accelerating!",
+		"enrage_line": "WARN: TaskMgr.exe set priority to REALTIME!",
 		"taunts": [
-			"Status: Not Responding.",
+			"Process: Not Responding.",
 			"End Process? [Y/Y]",
 			"Memory usage: 99.9%",
-			"Terminating user thread..."
+			"Terminating USER thread...",
+			"Setting USER process priority to Low...",
 		],
 		"skill_chance": 0.45,
 		"skills": ["end_task", "set_priority_realtime", "memory_leak"],
 		"items": {
 			"ram_stick": 2
 		}
+	},
+	"hypervisor": {
+		"id": "hypervisor",
+		"name": "Hypervisor",
+		"meta": {
+			"accent_color": "#ff2255",
+			"unlock_requirement": ["calcexe", "taskman"],
+			"arena_mode": "laser_dodge",
+			"arena_modes": ["laser_dodge", "rain_catch"],
+			"bgm_path": "res://audio/music/18. Infinite Darkness.mp3",
+			"sprite_scale": [0.65, 0.65],
+			"sprites": {
+				"idle": "res://sprites/hyperv/hyperv.png",
+				"hurt": "res://sprites/hyperv/hyperv hurt.png",
+				"cracked": "res://sprites/hyperv/hyperv cracked.png",
+				"hurt_cracked": "res://sprites/hyperv/hyperv hurt cracked.png",
+				"taunt": "res://sprites/hyperv/hyperv taunt.png",
+				"dead": "res://sprites/hyperv/hyperv dead.png"
+			},
+			"arena_config": {
+				"laser_interval": 1.15,
+				"laser_width": 18.0,
+				"laser_telegraph_time": 0.62,
+				"rain_interval": 0.62,
+				"rain_fall_speed": 125.0,
+				"rain_soul_speed": 225.0
+			}
+		},
+		"stats": {
+			"max_hp": 400,
+			"max_sp": 80,
+			"sp_regen": 8,
+			"enrage_threshold": 0.5,
+			"enrage_speed_bonus": 0.75
+		},
+		"skill_chance": 0.30,
+		"skills": ["kernel_panic", "vm_siphon", "ring_neg_one"],
+		"items": {
+			"snapshot_restore": 1
+		},
+		"enrage_line": "CRITICAL: RING -1 OVERRIDE ENGAGED — HYPERVISOR CLOCK UNLOCKED!",
+		"taunts": [
+			"You exist inside MY sandbox.",
+			"This is Ring 0. You have no place here.",
+			"I see your every move.",
+			"Everything happens under my say."
+		]
 	}
 }

@@ -13,11 +13,12 @@
 		"name": "throttle_cpu (Slow & Weaken)",
 		"sp_cost": 15,
 		"type": "debuff_enemy",
+		"turns": 3,
 		"power": 0,
 		"atk_mult": 0.5,
 		"speed_mult": 0.72,
 		"sfx": "cmd_throttle",
-		"log_message": "Throttled {target} CPU! Next wave slowed & damage halved."
+		"log_message": "Throttled {target} CPU! Slowed & damage halved for {value} turns."
 	},
 	"kill_9": {
 		"name": "kill -9 (Heavy Strike)",
@@ -78,5 +79,31 @@
 		"speed_mult": 1.0,
 		"sfx": "enemy_skill",
 		"log_message": "{user} triggered a memory leak! [color=#ff55ff]-{value} SP[/color]"
+	},
+	"kernel_panic": {
+		"name": "Kernel Panic",
+		"sp_cost": 25,
+		"type": "damage",
+		"power": 24,
+		"sfx": "player_hit",
+		"log_message": "{user} triggered a KERNEL PANIC! {target} took [color=#ff5555]{value} DMG[/color]!"
+	},
+	"vm_siphon": {
+		"name": "VM Siphon",
+		"sp_cost": 18,
+		"type": "drain_sp",
+		"power": 20,
+		"sfx": "cmd_ping",
+		"log_message": "{user} siphoned guest memory! Drained [color=#cc66ff]{value} SP[/color]!"
+	},
+	"ring_neg_one": {
+		"name": "Ring -1 Overclock",
+		"sp_cost": 22,
+		"type": "buff_self",
+		"power": 0,
+		"atk_mult": 1.25,
+		"speed_mult": 1.25,
+		"sfx": "boss_appear",
+		"log_message": "{user} escalated privileges to Ring -1! Attack & speed boosted!"
 	}
 }

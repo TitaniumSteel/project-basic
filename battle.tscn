@@ -9,6 +9,7 @@
 [ext_resource type="StyleBox" uid="uid://dotqece30wun3" path="res://button.tres" id="3_7sfm4"]
 [ext_resource type="FontFile" uid="uid://b4r57syg2pcu" path="res://fonts/VT323-Regular.ttf" id="7_0npn6"]
 [ext_resource type="StyleBox" uid="uid://dtscsnu47w4a4" path="res://buttonFocus.tres" id="8_lcjiy"]
+[ext_resource type="Script" uid="uid://bfw81hepys8da" path="res://attack_minigame.gd" id="10_b1i6x"]
 [ext_resource type="PackedScene" uid="uid://dj8vn35sd5pc4" path="res://pause_overlay.tscn" id="10_ol6im"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1sp8h"]
@@ -24,8 +25,31 @@ bg_color = Color(0.8, 0.8, 0.8, 1)
 [sub_resource type="CircleShape2D" id="CircleShape2D_t4vbm"]
 radius = 11.1
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sl0w2"]
+bg_color = Color(0.8, 0.8, 0.8, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ol6im"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b1i6x"]
+bg_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_elvfr"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sl0w2"]
+
+[sub_resource type="Theme" id="Theme_ol6im"]
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_sl0w2")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_ol6im")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_b1i6x")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_elvfr")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_sl0w2")
+
 [node name="battle" type="Node2D" unique_id=1997033897]
 script = ExtResource("1_dw4jg")
+difficulty = 2
+player_turn_end_pause = 0.15
 
 [node name="background" type="ColorRect" parent="." unique_id=1831933404]
 offset_right = 640.0
@@ -103,6 +127,7 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = ExtResource("3_7sfm4")
+theme_override_styles/hover = ExtResource("8_lcjiy")
 theme_override_styles/focus = ExtResource("8_lcjiy")
 text = "ESC"
 
@@ -111,6 +136,7 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = ExtResource("3_7sfm4")
+theme_override_styles/hover = ExtResource("8_lcjiy")
 theme_override_styles/focus = ExtResource("8_lcjiy")
 text = "F5"
 
@@ -168,6 +194,7 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = ExtResource("3_7sfm4")
+theme_override_styles/hover = ExtResource("8_lcjiy")
 theme_override_styles/focus = ExtResource("8_lcjiy")
 text = "ATK"
 
@@ -177,6 +204,7 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = ExtResource("3_7sfm4")
+theme_override_styles/hover = ExtResource("8_lcjiy")
 theme_override_styles/focus = ExtResource("8_lcjiy")
 text = "CMD"
 
@@ -186,6 +214,7 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = ExtResource("3_7sfm4")
+theme_override_styles/hover = ExtResource("8_lcjiy")
 theme_override_styles/focus = ExtResource("8_lcjiy")
 text = "RUN"
 
@@ -231,14 +260,41 @@ theme_override_styles/panel = ExtResource("2_oxp8w")
 
 [node name="terminalLog" type="RichTextLabel" parent="battleUI/screenMargin/mainLayout/bottomBar/terminalPanel" unique_id=606704804]
 layout_mode = 2
+theme = SubResource("Theme_ol6im")
 theme_override_fonts/normal_font = ExtResource("7_0npn6")
 theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+scroll_following = true
+scroll_following_visible_characters = true
 
-[node name="subMenuList" type="VBoxContainer" parent="battleUI/screenMargin/mainLayout/bottomBar/terminalPanel" unique_id=255323890]
+[node name="subMenuScroll" type="ScrollContainer" parent="battleUI/screenMargin/mainLayout/bottomBar/terminalPanel" unique_id=1586248853]
 layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="subMenuList" type="VBoxContainer" parent="battleUI/screenMargin/mainLayout/bottomBar/terminalPanel/subMenuScroll" unique_id=255323890]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="attackMinigame" type="Control" parent="battleUI/screenMargin/mainLayout/bottomBar/terminalPanel" unique_id=1868087352]
 layout_mode = 2
+script = ExtResource("10_b1i6x")
+speed_away_from_target = 0.9
+outline_color = Color(0, 0, 0, 0)
+
+[node name="critLabel" type="Label" parent="battleUI/screenMargin/mainLayout/bottomBar/terminalPanel/attackMinigame" unique_id=1890194913]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 11
+text = "CRITICAL!"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="pauseOverlay" parent="." unique_id=450356729 instance=ExtResource("10_ol6im")]
 
@@ -250,6 +306,7 @@ change_scene_on_confirm = false
 [node name="waveTimer" type="Timer" parent="." unique_id=2137611125]
 
 [node name="winScreen" type="CanvasLayer" parent="." unique_id=1414123165]
+visible = false
 
 [node name="screenMargin" type="MarginContainer" parent="winScreen" unique_id=1514753882]
 offset_left = 24.0
@@ -260,3 +317,93 @@ offset_bottom = 456.0
 [node name="winPanel" type="PanelContainer" parent="winScreen/screenMargin" unique_id=2146838203]
 layout_mode = 2
 theme_override_styles/panel = ExtResource("2_oxp8w")
+
+[node name="mainOverlay" type="VBoxContainer" parent="winScreen/screenMargin/winPanel" unique_id=1356479237]
+layout_mode = 2
+
+[node name="winLabel" type="Label" parent="winScreen/screenMargin/winPanel/mainOverlay" unique_id=1714377671]
+layout_mode = 2
+text = "
+** VICTORY **"
+horizontal_alignment = 1
+
+[node name="textSpacer" type="Control" parent="winScreen/screenMargin/winPanel/mainOverlay" unique_id=1056396296]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+
+[node name="pointTallyLabel" type="HBoxContainer" parent="winScreen/screenMargin/winPanel/mainOverlay" unique_id=1270350339]
+layout_mode = 2
+
+[node name="point" type="RichTextLabel" parent="winScreen/screenMargin/winPanel/mainOverlay/pointTallyLabel" unique_id=1930103358]
+custom_maximum_size = Vector2(100, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("7_0npn6")
+text = "+1000
++600
++150
+0
+-100
+-200
+-450"
+fit_content = true
+
+[node name="reason" type="RichTextLabel" parent="winScreen/screenMargin/winPanel/mainOverlay/pointTallyLabel" unique_id=543422216]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("7_0npn6")
+text = "No hits
+No items used
+Won in 6 turns (expected turns: 7)
+Standard mode
+Won in 10 turns (expected turns: 7)
+Safe mode
+Hit 11 times"
+fit_content = true
+
+[node name="buttonsSpacer" type="Control" parent="winScreen/screenMargin/winPanel/mainOverlay" unique_id=485856127]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="totalPointsLabel" type="Label" parent="winScreen/screenMargin/winPanel/mainOverlay" unique_id=1677042075]
+layout_mode = 2
+text = "Points: 1500 (New HS!)"
+horizontal_alignment = 1
+
+[node name="buttonsSpacer2" type="Control" parent="winScreen/screenMargin/winPanel/mainOverlay" unique_id=1337670198]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+
+[node name="buttonContainer" type="HBoxContainer" parent="winScreen/screenMargin/winPanel/mainOverlay" unique_id=1285576188]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="paddingLeft" type="Control" parent="winScreen/screenMargin/winPanel/mainOverlay/buttonContainer" unique_id=1559215924]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="retryButton" type="Button" parent="winScreen/screenMargin/winPanel/mainOverlay/buttonContainer" unique_id=1500260420]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = ExtResource("3_7sfm4")
+theme_override_styles/focus = ExtResource("8_lcjiy")
+text = "RETRY"
+
+[node name="Control" type="Control" parent="winScreen/screenMargin/winPanel/mainOverlay/buttonContainer" unique_id=1261042100]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="quitButton" type="Button" parent="winScreen/screenMargin/winPanel/mainOverlay/buttonContainer" unique_id=1012707175]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = ExtResource("3_7sfm4")
+theme_override_styles/focus = ExtResource("8_lcjiy")
+text = "QUIT"
+
+[node name="paddingRight" type="Control" parent="winScreen/screenMargin/winPanel/mainOverlay/buttonContainer" unique_id=1780869215]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
