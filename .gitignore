@@ -25,5 +25,5 @@ mono_crash.*.json
 # *.pck
 
 # Raw files
-audio/raw
-sprites/raw
+audio/raw/
+sprites/raw/
